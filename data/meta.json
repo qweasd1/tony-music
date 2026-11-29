@@ -1,6 +1,11 @@
 {
     "songs":[
          {
+            "name": "月光",
+            "tags": ["胡彦斌","中文","翻唱"],
+            "songId":"月光"
+        },
+        {
             "name": "lemon",
             "tags": ["米津玄师","日语","翻唱"],
             "songId":"lemon"

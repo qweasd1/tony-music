@@ -1,0 +1,65 @@
+{
+  "6": {
+    "inputs": {
+      "merge_method": "add",
+      "audio1": [
+        "8",
+        0
+      ],
+      "audio2": [
+        "24",
+        0
+      ]
+    },
+    "class_type": "AudioMerge",
+    "_meta": {
+      "title": "Merge Audio"
+    }
+  },
+  "8": {
+    "inputs": {
+      "audio": "月光_instrument_00001.flac"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "Load Vocal"
+    }
+  },
+  "10": {
+    "inputs": {
+      "lowpass_input": false,
+      "output_sr": "44100",
+      "audio": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "EgregoraAudioUpscaler",
+    "_meta": {
+      "title": "🎧 Audio Super Resolution (FlashSR)"
+    }
+  },
+  "24": {
+    "inputs": {
+      "audio": "月光_vocal_00001.flac"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "Load Instrument"
+    }
+  },
+  "25": {
+    "inputs": {
+      "filename_prefix": "audio/ComfyUI",
+      "format": "flac",
+      "audio": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "SaveAudioAdvanced",
+    "_meta": {
+      "title": "save_audio"
+    }
+  }
+}
