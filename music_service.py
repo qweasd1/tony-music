@@ -310,7 +310,8 @@ class MusicService:
         3. clone_voice(): clone the vocal track via the SVC service
         4. merge_audio(): merge the cloned vocal back with the instrument
         5. copy the merged result to data/raw named after the original input
-        6. delete(): remove the temp folder once everything succeeded
+        6. delete(): remove the temp folder and the original input file once
+           everything succeeded
 
         Returns the Windows-host path of the final file in data/raw.
         """
@@ -337,14 +338,16 @@ class MusicService:
         shutil.copy2(merged_wsl, dest)
         print(f"Saved cover to:         {self.to_windows_path(str(dest))}")
 
-        # 6. clean up the temp folder
+        # 6. clean up the temp folder and the original input file
         self.delete(str(src))
+        src.unlink(missing_ok=True)
+        print(f"Deleted input file:       {self.to_windows_path(str(src))}")
         return self.to_windows_path(str(dest))
 
 
 if __name__ == "__main__":
     svc = MusicService()
-    sample = sys.argv[1] if len(sys.argv) > 1 else "data/input/月光.mp3"
+    sample = sys.argv[1] if len(sys.argv) > 1 else "data/input/红豆.mp3"
     final = svc.cover_music(sample)
     print("\nCover result:")
     print(f"  final: {final}")

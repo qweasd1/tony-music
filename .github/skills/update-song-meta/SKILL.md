@@ -36,7 +36,7 @@ Ingest every file in `data/raw/` into the app's song library.
    - Check `data/meta.json` first for previously confirmed singers (e.g. 当你孤单时你会想起谁=张栋梁, golden=猎魔女团, 炭治郎之歌=椎名豪, 骑在银龙的背上=中岛美雪).
    - If the original singer or language is uncertain, ask the user (offer likely candidates as options) before editing meta.json.
 
-5. **Update `data/meta.json`**: append one entry per new song, keeping the existing 4-space / nested formatting:
+5. **Update `data/meta.json`**: insert one entry per new song at the BEGINNING of the `songs` array (newest first), keeping the existing 4-space / nested formatting:
    ```json
    {
        "name": "<song title>",
