@@ -3,7 +3,6 @@
 import json
 import shutil
 import subprocess
-import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -347,7 +346,8 @@ class MusicService:
 
 if __name__ == "__main__":
     svc = MusicService()
-    sample = sys.argv[1] if len(sys.argv) > 1 else "data/input/红豆.mp3"
-    final = svc.cover_music(sample)
-    print("\nCover result:")
-    print(f"  final: {final}")
+    input_dir = Path(__file__).parent / "data" / "input"
+    for audio_path in sorted(input_dir.glob("*.mp3")):
+        final = svc.cover_music(str(audio_path))
+        print("\nCover result:")
+        print(f"  final: {final}")
